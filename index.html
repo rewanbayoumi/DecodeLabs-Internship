@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rewan’s Project | Cloud Computing Portfolio</title>
+    <meta
+      name="description"
+      content="Cinematic futuristic portfolio for Rewan’s Cloud Computing Internship Project (AWS S3 hosted)."
+    />
+
+    <meta property="og:title" content="Rewan’s Project" />
+    <meta property="og:description" content="Cloud Computing • AI • Software Development" />
+    <meta property="og:type" content="website" />
+
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+
+    <!-- Premium fonts (fallbacks handled in CSS) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- GSAP -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  </head>
+
+  <body>
+    <!-- Loading Screen -->
+    <div id="loading" aria-label="Loading" role="status">
+      <div class="loading-card">
+        <div class="loading-logo" aria-hidden="true">
+          <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+        </div>
+        <div class="loading-title">Initializing AWS Cloud Systems</div>
+        <div class="loading-sub">Cinematic interface boot sequence…</div>
+        <div class="loading-bar" aria-hidden="true">
+          <div class="loading-bar-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="app" class="app" data-app-loaded="false">
+      <!-- Cursor glow -->
+      <div class="cursor-glow" aria-hidden="true"></div>
+
+      <!-- Floating gradient blobs -->
+      <div class="bg-blobs" aria-hidden="true">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="blob b3"></div>
+      </div>
+
+      <!-- Futuristic background canvas -->
+      <canvas id="bg" class="bg-canvas" aria-hidden="true"></canvas>
+
+      <!-- Navbar -->
+      <header class="navbar" id="navbar">
+        <div class="nav-inner">
+          <a class="brand" href="#home" data-smooth>
+            <span class="brand-spark" aria-hidden="true"></span>
+            <span class="brand-text">Rewan</span>
+          </a>
+
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="#home" class="nav-link" data-smooth>Home</a>
+            <a href="#about" class="nav-link" data-smooth>About</a>
+            <a href="#projects" class="nav-link" data-smooth>Projects</a>
+            <a href="#experience" class="nav-link" data-smooth>Experience</a>
+            <a href="#skills" class="nav-link" data-smooth>Skills</a>
+            <a href="#leadership" class="nav-link" data-smooth>Leadership</a>
+            <a href="#contact" class="nav-link" data-smooth>Contact</a>
+          </nav>
+
+          <button class="nav-hamburger" type="button" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+
+        <div class="nav-mobile" aria-hidden="true">
+          <a href="#home" class="nav-link" data-smooth>Home</a>
+          <a href="#about" class="nav-link" data-smooth>About</a>
+          <a href="#projects" class="nav-link" data-smooth>Projects</a>
+          <a href="#experience" class="nav-link" data-smooth>Experience</a>
+          <a href="#skills" class="nav-link" data-smooth>Skills</a>
+          <a href="#leadership" class="nav-link" data-smooth>Leadership</a>
+          <a href="#contact" class="nav-link" data-smooth>Contact</a>
+        </div>
+      </header>
+
+      <!-- Hero -->
+      <main>
+        <section class="hero" id="home">
+          <div class="hero-inner">
+            <div class="hero-left" data-reveal>
+              <div class="kicker">
+                <span class="kicker-chip">Cloud • AI • Software</span>
+                <span class="kicker-badge">AWS S3 Hosted</span>
+              </div>
+
+              <h1 class="hero-title">
+                Welcome To Rewan’s Project
+              </h1>
+              <h2 class="hero-sub">
+                Cloud Computing Project Hosted on AWS S3
+              </h2>
+
+              <p class="hero-tags">
+                Computer Science &amp; AI Portfolio • Cloud Engineering • AI • Software Development
+              </p>
+
+              <div class="hero-ctas">
+                <a class="btn btn-primary" href="#about" data-smooth>
+                  <span class="btn-arrow" aria-hidden="true">➡</span>
+                  Explore More
+                  <span class="btn-glow" aria-hidden="true"></span>
+                </a>
+
+                <a class="btn btn-ghost" href="#projects" data-smooth>
+                  View Projects
+                </a>
+              </div>
+
+              <div class="hero-meta">
+                <div class="meta-item">
+                  <span class="meta-dot"></span>
+                  Scroll to reveal cinematic sections
+                </div>
+                <div class="meta-item">
+                  <span class="meta-dot"></span>
+                  Mouse-driven parallax &amp; glow
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-right" data-parallax>
+              <!-- 3D glowing element cluster -->
+              <div class="hero-orb">
+                <div class="orb-core"></div>
+                <div class="orb-ring r1"></div>
+                <div class="orb-ring r2"></div>
+                <div class="orb-ring r3"></div>
+              </div>
+
+              <div class="glass-stack">
+                <div class="glass-card" data-tilt>
+                  <div class="glass-card-title">Cinematic Motion</div>
+                  <div class="glass-card-desc">GSAP • ScrollTrigger • Parallax</div>
+                </div>
+                <div class="glass-card" data-tilt>
+                  <div class="glass-card-title">Premium UI</div>
+                  <div class="glass-card-desc">Glassmorphism • Neon glow</div>
+                </div>
+                <div class="glass-card" data-tilt>
+                  <div class="glass-card-title">Cloud Mindset</div>
+                  <div class="glass-card-desc">S3 Hosting • Scalable architecture</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-bottom" aria-hidden="true">
+            <div class="scroll-indicator">
+              <span class="scroll-dot"></span>
+              <span class="scroll-text">Scroll</span>
+            </div>
+          </div>
+
+          <!-- AWS-inspired lines overlay -->
+          <div class="aws-network" aria-hidden="true">
+            <span class="net-line l1"></span>
+            <span class="net-line l2"></span>
+            <span class="net-line l3"></span>
+            <span class="net-node n1"></span>
+            <span class="net-node n2"></span>
+            <span class="net-node n3"></span>
+            <span class="net-node n4"></span>
+          </div>
+        </section>
+
+        <!-- About -->
+        <section class="section" id="about">
+          <div class="container">
+            <div class="section-head" data-reveal>
+              <span class="section-label">About</span>
+              <h3 class="section-title">CS & AI Student With Ambition</h3>
+              <p class="section-sub">
+                A premium tech portfolio that highlights engineering, creativity, and real-world impact.
+              </p>
+            </div>
+
+            <div class="about-grid">
+              <div class="profile" data-reveal>
+                <!-- TODO: Replace this placeholder image with your real photo -->
+                <img
+                  src="assets/profile-placeholder.jpeg"
+                  alt="Rewan Ahmed Elbayoumi profile"
+                />
+                <div class="profile-glow" aria-hidden="true"></div>
+                <div class="profile-frame" aria-hidden="true"></div>
+              </div>
+
+              <div class="about-content" data-reveal>
+                <div class="name">Rewan Ahmed Elbayoumi</div>
+                <div class="role">Computer Science &amp; Artificial Intelligence Student</div>
+
+                <p class="about-bio">
+                  I am a Computer Science &amp; AI student passionate about cloud computing, software engineering, 
+                  artificial intelligence, data science, and futuristic technologies. I enjoy building intelligent 
+                  systems, modern applications, and impactful technical projects that combine creativity with real-world innovation.
+                </p>
+
+                <div class="stats" aria-label="Highlights">
+                  <div class="stat" data-tilt>
+                    <div class="stat-top">Cloud Engineering Intern</div>
+                    <div class="stat-bottom">AWS • S3 • Deployments</div>
+                  </div>
+                  <div class="stat" data-tilt>
+                    <div class="stat-top">AI Enthusiast</div>
+                    <div class="stat-bottom">ML Pipelines • Optimization</div>
+                  </div>
+                  <div class="stat" data-tilt>
+                    <div class="stat-top">Software Developer</div>
+                    <div class="stat-bottom">Modern web • Python systems</div>
+                  </div>
+                  <div class="stat" data-tilt>
+                    <div class="stat-top">UI/UX &amp; Graphic Design Skills</div>
+                    <div class="stat-bottom">Figma • Premium visuals</div>
+                  </div>
+                  <div class="stat wide" data-tilt>
+                    <div class="stat-top">Research &amp; Innovation Focus</div>
+                    <div class="stat-bottom">Turning ideas into systems</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Projects -->
+        <section class="section" id="projects">
+          <div class="container">
+            <div class="section-head" data-reveal>
+              <span class="section-label">Projects</span>
+              <h3 class="section-title">Futuristic builds &amp; practical engineering</h3>
+              <p class="section-sub"></p>
+            </div>
+
+            <div class="projects-grid">
+              <!-- Project 1 -->
+              <article class="project-card" data-reveal>
+                <div class="project-top">
+                  <div class="project-icon" aria-hidden="true">🚆</div>
+                  <div class="project-badge">Web • Authentication • SQL</div>
+                </div>
+                <h4 class="project-title">Train Ticket Reservation System</h4>
+                <p class="project-desc">
+                  A full web-based reservation platform using Python Flask with user authentication, ticket booking, 
+                  train scheduling, and database management.
+                </p>
+                <div class="project-tech">
+                  <span class="tech">Python</span><span class="tech">Flask</span><span class="tech">HTML</span>
+                  <span class="tech">CSS</span><span class="tech">SQL</span>
+                </div>
+              </article>
+
+              <!-- Project 2 -->
+              <article class="project-card" data-reveal>
+                <div class="project-top">
+                  <div class="project-icon" aria-hidden="true">🦈</div>
+                  <div class="project-badge">AI/ML • Automation</div>
+                </div>
+                <h4 class="project-title">SharkSense AI/ML Pipeline</h4>
+                <p class="project-desc">
+                  Developed AI/ML workflow pipelines involving data preprocessing, automation, machine learning optimization,
+                  and scalable intelligent systems.
+                </p>
+                <div class="project-tech">
+                  <span class="tech">Python</span><span class="tech">AI/ML</span><span class="tech">Data Processing</span>
+                </div>
+              </article>
+
+              <!-- Project 3 -->
+              <article class="project-card" data-reveal>
+                <div class="project-top">
+                  <div class="project-icon" aria-hidden="true">🧩</div>
+                  <div class="project-badge">Engineering • Embedded</div>
+                </div>
+                <h4 class="project-title">3D Printer Engineering Project</h4>
+                <p class="project-desc">
+                  Designed and built a fully functional 3D printer from scratch using digital logic design, embedded systems,
+                  motor control, and hardware/software integration.
+                </p>
+                <div class="project-tech">
+                  <span class="tech">Embedded Systems</span><span class="tech">Logic Design</span>
+                  <span class="tech">Engineering</span>
+                </div>
+              </article>
+
+              <!-- Project 4 -->
+              <article class="project-card" data-reveal>
+                <div class="project-top">
+                  <div class="project-icon" aria-hidden="true">🏎️</div>
+                  <div class="project-badge">Analytics • Visualization</div>
+                </div>
+                <h4 class="project-title">Formula 1 Data Analysis</h4>
+                <p class="project-desc">
+                  Performed advanced Formula 1 race analytics and visualization: driver performance analysis, statistical insights,
+                  and data visualization.
+                </p>
+                <div class="project-tech">
+                  <span class="tech">Python</span><span class="tech">Pandas</span><span class="tech">Data Visualization</span>
+                </div>
+              </article>
+
+              <!-- Project 5 -->
+              <article class="project-card" data-reveal>
+                <div class="project-top">
+                  <div class="project-icon" aria-hidden="true">🌐</div>
+                  <div class="project-badge">Algorithms • AI Search</div>
+                </div>
+                <h4 class="project-title">AI Search Tree Visualizer</h4>
+                <p class="project-desc">
+                  Interactive visualization for BFS, DFS, and heuristic pathfinding algorithms.
+                </p>
+                <div class="project-tech">
+                  <span class="tech">Python</span><span class="tech">Algorithms</span><span class="tech">AI</span>
+                </div>
+              </article>
+
+              <!-- Project 6 -->
+              <article class="project-card" data-reveal>
+                <div class="project-top">
+                  <div class="project-icon" aria-hidden="true">♟️</div>
+                  <div class="project-badge">Optimization • Heuristics</div>
+                </div>
+                <h4 class="project-title">8 Queens AI Solver</h4>
+                <p class="project-desc">
+                  AI-based optimization solution using backtracking and heuristics.
+                </p>
+                <div class="project-tech">
+                  <span class="tech">Python</span><span class="tech">AI Algorithms</span>
+                </div>
+              </article>
+
+              <!-- Project 7 -->
+              <article class="project-card" data-reveal>
+                <div class="project-top">
+                  <div class="project-icon" aria-hidden="true">✈️</div>
+                  <div class="project-badge">UI/UX • Figma</div>
+                </div>
+                <h4 class="project-title">Life Trip Travel App UI/UX</h4>
+                <p class="project-desc">
+                  Modern travel application designed in Figma with responsive UI, clean UX, and modern layouts.
+                </p>
+                <div class="project-tech">
+                  <span class="tech">Figma</span><span class="tech">UI/UX Design</span>
+                </div>
+              </article>
+
+              <!-- Project 8 -->
+              <article class="project-card" data-reveal>
+                <div class="project-top">
+                  <div class="project-icon" aria-hidden="true">🚀</div>
+                  <div class="project-badge">Game Dev • Collision</div>
+                </div>
+                <h4 class="project-title">Space War Game</h4>
+                <p class="project-desc">
+                  2D Python arcade game featuring enemy AI, collision detection, and scoring systems.
+                </p>
+                <div class="project-tech">
+                  <span class="tech">Python</span><span class="tech">Game Development</span>
+                </div>
+              </article>
+
+              <!-- Project 9 -->
+              <article class="project-card" data-reveal>
+                <div class="project-top">
+                  <div class="project-icon" aria-hidden="true">💪</div>
+                  <div class="project-badge">Python • Analytics</div>
+                </div>
+                <h4 class="project-title">Fitness Tracker System</h4>
+                <p class="project-desc">
+                  Workout and calorie tracking system with user analytics and performance tracking.
+                </p>
+                <div class="project-tech">
+                  <span class="tech">Python</span>
+                </div>
+              </article>
+
+              <!-- Project 10 -->
+              <article class="project-card" data-reveal>
+                <div class="project-top">
+                  <div class="project-icon" aria-hidden="true">🧠</div>
+                  <div class="project-badge">Low-level • Assembly</div>
+                </div>
+                <h4 class="project-title">MIPS Calculator</h4>
+                <p class="project-desc">
+                  Low-level calculator demonstrating assembly programming and register manipulation.
+                </p>
+                <div class="project-tech">
+                  <span class="tech">MIPS Assembly</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Cloud Computing -->
+        <section class="section section-cloud" id="cloud">
+          <div class="container">
+            <div class="section-head" data-reveal>
+              <span class="section-label">Cloud Computing</span>
+              <h3 class="section-title">AWS infrastructure learning</h3>
+              <p class="section-sub">
+                Cloud technologies enable scalable, reliable, and modern digital experiences.
+                This portfolio itself is designed as a cloud-hosted project deployed using Amazon Web Services S3.
+              </p>
+            </div>
+
+            <div class="cloud-stage" data-reveal>
+              <div class="cloud-visual" aria-hidden="true">
+                <div class="cloud-cine">
+                  <div class="cloud-bucket"></div>
+                  <div class="cloud-rings"></div>
+                  <div class="cloud-network">
+                    <span class="c-node c1"></span>
+                    <span class="c-node c2"></span>
+                    <span class="c-node c3"></span>
+                    <span class="c-node c4"></span>
+                    <span class="c-line cl1"></span>
+                    <span class="c-line cl2"></span>
+                    <span class="c-line cl3"></span>
+                    <span class="c-line cl4"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cloud-cards">
+                <div class="cloud-card" data-tilt>
+                  <div class="cloud-card-title">AWS S3 Hosting</div>
+                  <div class="cloud-card-desc">Static hosting for instant global delivery.</div>
+                </div>
+                <div class="cloud-card" data-tilt>
+                  <div class="cloud-card-title">Cloud Deployment</div>
+                  <div class="cloud-card-desc">Production-grade mindset and reliable rollouts.</div>
+                </div>
+                <div class="cloud-card" data-tilt>
+                  <div class="cloud-card-title">Cloud Infrastructure</div>
+                  <div class="cloud-card-desc">Learning core services &amp; scalable architecture.</div>
+                </div>
+                <div class="cloud-card" data-tilt>
+                  <div class="cloud-card-title">Internship Experience</div>
+                  <div class="cloud-card-desc">Building, testing, and deploying with modern tools.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Experience Timeline -->
+        <section class="section" id="experience">
+          <div class="container">
+            <div class="section-head" data-reveal>
+              <span class="section-label">Experience</span>
+              <h3 class="section-title">Timeline-based growth</h3>
+              <p class="section-sub"></p>
+            </div>
+
+            <div class="timeline" data-reveal>
+              <div class="timeline-line" aria-hidden="true"></div>
+
+              <div class="t-item" data-reveal>
+                <div class="t-dot" aria-hidden="true"></div>
+                <div class="t-card" data-tilt>
+                  <div class="t-title">Cloud Engineer Intern — Decodelabs</div>
+                  <div class="t-desc">Worked with AWS and cloud computing technologies exploring deployment and infrastructure solutions.</div>
+                </div>
+              </div>
+
+              <div class="t-item" data-reveal>
+                <div class="t-dot" aria-hidden="true"></div>
+                <div class="t-card" data-tilt>
+                  <div class="t-title">NASA Space Apps Challenge Instructor</div>
+                  <div class="t-desc">Delivered training in AI, data analytics, and computational storytelling.</div>
+                </div>
+              </div>
+
+              <div class="t-item" data-reveal>
+                <div class="t-dot" aria-hidden="true"></div>
+                <div class="t-card" data-tilt>
+                  <div class="t-title">Graphic Designer Intern — STEM Her Way</div>
+                  <div class="t-desc">Designed branding and creative visual content for STEM initiatives.</div>
+                </div>
+              </div>
+
+              <div class="t-item" data-reveal>
+                <div class="t-dot" aria-hidden="true"></div>
+                <div class="t-card" data-tilt>
+                  <div class="t-title">Mobile Development Trainee — Route Academy</div>
+                  <div class="t-desc">Studied Flutter and modern mobile application development.</div>
+                </div>
+              </div>
+
+              <div class="t-item" data-reveal>
+                <div class="t-dot" aria-hidden="true"></div>
+                <div class="t-card" data-tilt>
+                  <div class="t-title">McKinsey Forward Program Participant</div>
+                  <div class="t-desc">Leadership and business problem-solving program.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Leadership -->
+        <section class="section" id="leadership">
+          <div class="container">
+            <div class="section-head" data-reveal>
+              <span class="section-label">Leadership</span>
+              <h3 class="section-title">What I led</h3>
+              <p class="section-sub"></p>
+            </div>
+
+            <div class="leadership-grid">
+              <div class="lead-card" data-reveal data-tilt>
+                <div class="lead-top">Vice Head of PR — IEEE PUA</div>
+                <div class="lead-metric"><span class="num" data-count="98">0</span>%</div>
+                <div class="lead-sub">Brand impact &amp; community growth</div>
+              </div>
+              <div class="lead-card" data-reveal data-tilt>
+                <div class="lead-top">Deputy Campus Director — Hult Prize</div>
+                <div class="lead-metric"><span class="num" data-count="84">0</span>%</div>
+                <div class="lead-sub">Operational excellence &amp; mentoring</div>
+              </div>
+              <div class="lead-card" data-reveal data-tilt>
+                <div class="lead-top">Founder — Beyond Spheres</div>
+                <div class="lead-metric"><span class="num" data-count="76">0</span>%</div>
+                <div class="lead-sub">Innovation-driven event creation</div>
+              </div>
+              <div class="lead-card" data-reveal data-tilt>
+                <div class="lead-top">Founder — LiveCodingClub</div>
+                <div class="lead-metric"><span class="num" data-count="91">0</span>%</div>
+                <div class="lead-sub">Learning communities for developers</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Skills -->
+<section class="section" id="skills">
+          
+
+          <div class="container">
+            <div class="section-head" data-reveal>
+              <span class="section-label">Skills</span>
+              <h3 class="section-title">My tech skills stack</h3>
+              <p class="section-sub"></p>
+            </div>
+
+            <div class="skills-grid" data-reveal>
+              <div class="skill-col">
+                <div class="skill-title">Programming</div>
+                <div class="skill" data-skill>
+                  <div class="skill-row">
+                    <span>Python</span><span class="skill-val" data-val="92">92</span>
+                  </div>
+                  <div class="bar"><div class="bar-fill" data-p="92"></div></div>
+                </div>
+                <div class="skill" data-skill>
+                  <div class="skill-row">
+                    <span>C++</span><span class="skill-val" data-val="78">78</span>
+                  </div>
+                  <div class="bar"><div class="bar-fill" data-p="78"></div></div>
+                </div>
+                <div class="skill" data-skill>
+                  <div class="skill-row">
+                    <span>JavaScript</span><span class="skill-val" data-val="74">74</span>
+                  </div>
+                  <div class="bar"><div class="bar-fill" data-p="74"></div></div>
+                </div>
+              </div>
+
+            <div class="skill-col">
+                <div class="skill-title">Web</div>
+                <div class="skill" data-skill>
+                  <div class="skill-row">
+                    <span>HTML</span><span class="skill-val" data-val="88">88</span>
+                  </div>
+                  <div class="bar"><div class="bar-fill" data-p="88"></div></div>
+                </div>
+                <div class="skill" data-skill>
+                  <div class="skill-row">
+                    <span>CSS</span><span class="skill-val" data-val="86">86</span>
+                  </div>
+                  <div class="bar"><div class="bar-fill" data-p="86"></div></div>
+                </div>
+                <div class="skill" data-skill>
+                  <div class="skill-row">
+                    <span>React</span><span class="skill-val" data-val="72">72</span>
+                  </div>
+                  <div class="bar"><div class="bar-fill" data-p="72"></div></div>
+                </div>
+                <div class="skill" data-skill>
+                  <div class="skill-row">
+                    <span>Flask</span><span class="skill-val" data-val="82">82</span>
+                  </div>
+                  <div class="bar"><div class="bar-fill" data-p="82"></div></div>
+                </div>
+              </div>
+
+              <div class="skill-col">
+                <div class="skill-title">AI &amp; Data</div>
+                <div class="skill" data-skill>
+                  <div class="skill-row">
+                    <span>Machine Learning</span><span class="skill-val" data-val="81">81</span>
+                  </div>
+                  <div class="bar"><div class="bar-fill" data-p="81"></div></div>
+                </div>
+                <div class="skill" data-skill>
+                  <div class="skill-row">
+                    <span>Data Analysis</span><span class="skill-val" data-val="84">84</span>
+                  </div>
+                  <div class="bar"><div class="bar-fill" data-p="84"></div></div>
+                </div>
+                <div class="skill" data-skill>
+                  <div class="skill-row">
+                    <span>Visualization</span><span class="skill-val" data-val="76">76</span>
+                  </div>
+                  <div class="bar"><div class="bar-fill" data-p="76"></div></div>
+                </div>
+              </div>
+
+              <div class="skill-col">
+                <div class="skill-title">Cloud</div>
+                <div class="skill" data-skill>
+                  <div class="skill-row">
+                    <span>AWS</span><span class="skill-val" data-val="90">90</span>
+                  </div>
+                  <div class="bar"><div class="bar-fill" data-p="90"></div></div>
+                </div>
+                <div class="skill" data-skill>
+                  <div class="skill-row">
+                    <span>Azure</span><span class="skill-val" data-val="64">64</span>
+                  </div>
+                  <div class="bar"><div class="bar-fill" data-p="64"></div></div>
+                </div>
+                <div class="skill" data-skill>
+                  <div class="skill-row">
+                    <span>Google Cloud</span><span class="skill-val" data-val="61">61</span>
+                  </div>
+                  <div class="bar"><div class="bar-fill" data-p="61"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="skills-tools" data-reveal>
+              <div class="skill-title">Tools</div>
+              <div class="chips">
+                <span class="chip">Git</span>
+                <span class="chip">GitHub</span>
+                <span class="chip">Jupyter</span>
+                <span class="chip">Figma</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Achievements -->
+        <section class="section" id="awards">
+          <div class="container">
+            <div class="section-head" data-reveal>
+              <span class="section-label">Achievements &amp; Awards</span>
+              <h3 class="section-title">Premium recognition</h3>
+              <p class="section-sub"></p>
+            </div>
+
+            <div class="award-grid">
+              <div class="award" data-reveal data-tilt>
+                <div class="award-title">Programming Scholarship — SEF Technical Academy</div>
+                <div class="award-meta">Merit-based technical excellence</div>
+              </div>
+              <div class="award" data-reveal data-tilt>
+                <div class="award-title">Web Development Award — Stargirl Africa</div>
+                <div class="award-meta">Modern frontend &amp; engineering mindset</div>
+              </div>
+              <div class="award" data-reveal data-tilt>
+                <div class="award-title">AI Training Program — British University in Egypt</div>
+                <div class="award-meta">Applied AI knowledge &amp; project thinking</div>
+              </div>
+              <div class="award" data-reveal data-tilt>
+                <div class="award-title">Scholarships Academy — Dr. Amr Ramadan</div>
+                <div class="award-meta">Continuous learning &amp; performance growth</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="section" id="contact">
+          <div class="container">
+            <div class="section-head" data-reveal>
+              <span class="section-label">Contact</span>
+              <h3 class="section-title">Let’s build something cinematic</h3>
+              <p class="section-sub"></p>
+            </div>
+
+            <div class="contact-grid" data-reveal>
+              <div class="contact-card" data-tilt>
+                <div class="contact-title">Direct Channels</div>
+
+                <div class="contact-row">
+                  <div class="contact-k">Email</div>
+                  <div class="contact-v">rewanahmedelbayoumi@gmail.com</div>
+                </div>
+                <div class="contact-row">
+                  <div class="contact-k">LinkedIn</div>
+                  <div class="contact-v">www.linkedin.com/in/rewan-ahmed-elbayoumi-818984315
+
+</div>
+                </div>
+                <div class="contact-row">
+                  <div class="contact-k">GitHub</div>
+                  <div class="contact-v">https://github.com/rewanbayoumi</div>
+                </div>
+                <div class="contact-row">
+                  <div class="contact-k">Phone</div>
+                  <div class="contact-v">+201283466483</div>
+                </div>
+
+                <div class="contact-actions">
+                  <a class="btn btn-primary" href="#" role="button" aria-disabled="true">
+                    Back to top
+                  </a>
+                </div>
+
+                <div class="hint"></div>
+              </div>
+
+              <form class="contact-form contact-card" data-tilt>
+                <div class="contact-title">Send a message</div>
+                <div class="form-grid">
+                  <label class="field">
+                    <span>Name</span>
+                    <input type="text" name="name" placeholder="Your name" required />
+                  </label>
+                  <label class="field">
+                    <span>Email</span>
+                    <input type="email" name="email" placeholder="you@domain.com" required />
+                  </label>
+                  <label class="field field-full">
+                    <span>Message</span>
+                    <textarea name="message" placeholder="Tell me about your project…" required></textarea>
+                  </label>
+                </div>
+
+                <button class="btn btn-primary btn-form" type="submit">
+                  <span class="btn-arrow" aria-hidden="true">↗</span>
+                  Submit
+                  <span class="btn-glow" aria-hidden="true"></span>
+                </button>
+
+                <div class="form-note">This demo form is UI-only (static hosting on S3).</div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="container footer-inner">
+          <div class="footer-left">
+            Designed &amp; Developed by <span class="footer-name">Rewan Ahmed Elbayoumi</span>
+          </div>
+          <div class="footer-right">
+            <span class="footer-chip">The future of technology</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
